@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Intercambio Nombre ↔ Peso — Versión Minimalista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e1117;
+      --fg: #e8edf4;
+      --accent: #4f46e5;
+      --muted: #9ca3af;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .app {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 32px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    input {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px;
+      border: none;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+      font-size: 1rem;
+      outline: none;
+      transition: background 0.2s ease;
+    }
+    input:focus { background: rgba(255, 255, 255, 0.08); }
+
+    button {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    button:hover { background: #6366f1; }
+    button:active { transform: scale(0.98); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(255,255,255,0.1);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      font-size: 0.95rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cookies Modal */
+    .cookie-consent {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .cookie-box {
+      background: #181c24;
+      color: var(--fg);
+      padding: 32px;
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .cookie-box button {
+      margin-top: 16px;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="cookie-consent" id="cookieConsent">
+    <div class="cookie-box">
+      <h2>🍪 Uso de cookies</h2>
+      <p>Este sitio utiliza cookies solo para mejorar la experiencia visual. ¿Aceptas continuar?</p>
+      <button id="acceptCookies">Aceptar</button>
+    </div>
+  </div>
+
+  <div class="app" id="app" style="display:none">
+    <h1>Adivinador de Peso</h1>
+    <p>Introduce tu nombre y tu peso.</p>
+    <input id="name" type="text" placeholder="Tu nombre" required />
+    <input id="weight" type="number" placeholder="Tu peso (kg)" required />
+    <button id="submitBtn">Enviar</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const cookieConsent = document.getElementById('cookieConsent');
+    const app = document.getElementById('app');
+    const acceptCookies = document.getElementById('acceptCookies');
+
+    acceptCookies.addEventListener('click', () => {
+      cookieConsent.style.display = 'none';
+      app.style.display = 'block';
+    });
+
+    const toast = document.getElementById('toast');
+    const btn = document.getElementById('submitBtn');
+    btn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const weight = document.getElementById('weight').value.trim();
+
+      if(!name || !weight){
+        showToast('Por favor, completa ambos campos.');
+        return;
+      }
+
+      showToast(`Hola ${weight}kg, tu peso es ${name}. <br><small></small>`);
+    });
+
+    function showToast(message){
+      toast.innerHTML = message;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 5000);
+    }
+  </script>
+</body>
+</html>
